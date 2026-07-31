@@ -20,21 +20,15 @@
 <meta property="og:type" content="website">
 
 <style>
+  /* استدعاء خط ثمانية المحلي المرفوع على GitHub */
   @font-face {
-  font-family: 'Thmanyah Serif';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(REMOVED) format('woff2');
-}
-
-@font-face {
-  font-family: 'Thmanyah Serif';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(REMOVED) format('woff2');
-}
+    font-family: 'Thmanyah';
+    src: url('./thmanyah.woff2') format('woff2'),
+         url('./thmanyah.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
 
   *, *::before, *::after {
     margin: 0; padding: 0;
@@ -72,7 +66,7 @@
   }
 
   body {
-    font-family: 'Thmanyah Serif', -apple-system, BlinkMacSystemFont, 'Noto Sans Arabic', system-ui, serif;
+    font-family: 'Thmanyah', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
     background-color: var(--bg);
     color: var(--text-primary);
     min-height: 100vh;
@@ -308,36 +302,29 @@
     color: var(--accent);
   }
 
-  /* Frosted Glass Redesigned Save Button */
+  /* Secondary Style Save Button */
   .save-preset-btn {
     width: 100%;
     margin-top: 12px;
-    padding: 12px;
+    padding: 14px;
     border-radius: var(--radius-md);
     border: 1px solid var(--card-border);
     background: var(--input-bg);
-    color: var(--accent);
-    font-size: 13px;
+    color: var(--text-primary);
+    font-size: 14px;
     font-weight: 700;
     font-family: inherit;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.15s ease, opacity 0.2s ease, border-color 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    gap: 8px;
   }
   .save-preset-btn:disabled {
     opacity: 0.35;
-    color: var(--text-secondary);
-    border-color: transparent;
     cursor: not-allowed;
-    box-shadow: none;
-  }
-  .save-preset-btn:not(:disabled) {
-    background: rgba(142, 91, 46, 0.12);
-    border-color: var(--accent);
+    border-color: transparent;
   }
   .save-preset-btn:not(:disabled):active {
     transform: scale(0.97);
@@ -564,7 +551,7 @@
     </div>
   </div>
 
-  <!-- Metrics Display (With Direct Manual Edit & Redesigned Save Button) -->
+  <!-- Metrics Display (With Direct Manual Edit & Secondary Style Save Button) -->
   <div class="card">
     <div class="card-title">
       <span>⚖️ المقادير (يمكنك التعديل اليدوي)</span>
@@ -588,7 +575,7 @@
       </div>
     </div>
 
-    <!-- Redesigned Save Button Below Metrics -->
+    <!-- Secondary Style Save Button Below Metrics -->
     <button class="save-preset-btn" id="savePresetBtn" onclick="saveCurrentPreset()" disabled>
       <span>⭐ حفظ الوزنية المخصصة</span>
     </button>
