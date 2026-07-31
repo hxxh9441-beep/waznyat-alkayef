@@ -1,0 +1,20 @@
+/* ========================================
+   Thmanyah Serif Display - Embedded Fonts
+   Regular (400) + Bold (700) - Base64 WOFF2
+   ======================================== */
+
+@font-face {
+  font-family: 'Thmanyah Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(REMOVED) format('woff2');
+}
+
+@font-face {
+  font-family: 'Thmanyah Serif';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(REMOVED) format('woff2');
+}
