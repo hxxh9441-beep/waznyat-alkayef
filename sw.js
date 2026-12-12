@@ -1,14 +1,16 @@
 /* ============================================
-   وزنية الكيّيف — Service Worker
+   وزنية الكيف — Service Worker
    التخزين المؤقت لتشغيل PWA بدون إنترنت
    ============================================ */
 
-const CACHE = 'shahicalc-v34';
+const CACHE = 'shahicalc-v35';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './fonts.css',
+  './fonts/Amiri-Regular.woff2',
+  './fonts/Amiri-Bold.woff2',
   './icon.png'
 ];
 

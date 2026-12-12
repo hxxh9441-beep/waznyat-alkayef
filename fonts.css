@@ -1,20 +1,22 @@
 /* ========================================
-   Thmanyah Serif Display - Embedded Fonts
-   Regular (400) + Bold (700) - Base64 WOFF2
+   Amiri — خط مفتوح المصدر (SIL Open Font License 1.1)
+   © 2010-2022 The Amiri Project Authors — https://github.com/aliftype/amiri
+   نسخة مصغّرة (Subset: عربي + لاتيني) بصيغة WOFF2
+   الرخصة: fonts/OFL-Amiri.txt
    ======================================== */
 
 @font-face {
-  font-family: 'Thmanyah Serif';
+  font-family: 'Amiri';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(REMOVED) format('woff2');
+  src: url('fonts/Amiri-Regular.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Thmanyah Serif';
+  font-family: 'Amiri';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url(REMOVED) format('woff2');
+  src: url('fonts/Amiri-Bold.woff2') format('woff2');
 }

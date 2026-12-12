@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>وزنية الكيّيف 🫖 | حاسبة وزنية الشاهي</title>
+<title>وزنية الكيف 🫖 | حاسبة وزنية الشاهي</title>
 <meta name="description" content="حاسبة وزنية الشاهي والشاي: احسب مقادير السكر وورق الشاي بدقة حسب كمية الماء، مع مؤقت التخدرة. أداة مجانية لضبط براد الشاي الموزون.">
-<meta name="keywords" content="حاسبة الشاهي, وزنية الشاي, شاهي كالك, حساب مقادير الشاي, وزنية الكيّيف, شاي موزون, مقدار السكر والشاي, مؤقت الشاي">
+<meta name="keywords" content="حاسبة الشاهي, وزنية الشاي, شاهي كالك, حساب مقادير الشاي, وزنية الكيف, شاي موزون, مقدار السكر والشاي, مؤقت الشاي">
 <meta name="author" content="أبو سليمان">
 <meta name="theme-color" content="#DED8CD" id="themeColorMeta">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,14 +18,14 @@
 <link rel="apple-touch-icon" href="https://hxxh9441-beep.github.io/waznyat-alkayef/icon.png">
 
 <!-- صورة المعاينة عند مشاركة الرابط -->
-<meta property="og:title" content="حاسبة وزنية الشاهي 🫖 | وزنية الكيّيف">
+<meta property="og:title" content="حاسبة وزنية الشاهي 🫖 | وزنية الكيف">
 <meta property="og:description" content="حاسبة لوزنية الشاهي والشاي: مقادير دقيقة للسكر وورق الشاي حسب كمية الماء + مؤقت التخدرة. مجانية وبدون تحميل.">
 <meta property="og:image" content="https://hxxh9441-beep.github.io/waznyat-alkayef/icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hxxh9441-beep.github.io/waznyat-alkayef/">
 <meta property="og:locale" content="ar_SA">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="حاسبة وزنية الشاهي 🫖 | وزنية الكيّيف">
+<meta name="twitter:title" content="حاسبة وزنية الشاهي 🫖 | وزنية الكيف">
 <meta name="twitter:description" content="حاسبة لوزنية الشاهي والشاي: مقادير دقيقة للسكر وورق الشاي حسب كمية الماء + مؤقت التخدرة.">
 
 <!-- بيانات منظمة JSON-LD لربط الاسم بالوظيفة -->
@@ -33,7 +33,7 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "وزنية الكيّيف",
+  "name": "وزنية الكيف",
   "alternateName": ["حاسبة الشاهي", "حاسبة وزنية الشاي", "حاسبة الشاي", "شاهي كالك"],
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any",
@@ -97,7 +97,7 @@
   }
 
   body {
-    font-family: 'Thmanyah Serif', -apple-system, BlinkMacSystemFont, 'Noto Sans Arabic', system-ui, serif;
+    font-family: 'Amiri', 'Noto Naskh Arabic', -apple-system, BlinkMacSystemFont, system-ui, serif;
     background-color: var(--bg);
     color: var(--text-primary);
     min-height: 100vh;
@@ -768,17 +768,17 @@
 
   <!-- Header -->
   <div class="header">
-    <h1>وزنية الكيّيف</h1>
+    <h1>وزنية الكيف</h1>
     <p>دقة متناهية في إعداد الشاي 🫖</p>
   </div>
 
   <!-- Water Selector -->
   <div class="card">
     <div class="card-title">💧 حجم الإبريق</div>
-    <div class="segmented-control">
-      <button class="segment-btn" onclick="setWater(350, this)">☕ 350ml</button>
-      <button class="segment-btn active" onclick="setWater(1000, this)">🫖 1000ml</button>
-      <button class="segment-btn" onclick="setWater(1800, this)">🏺 1800ml</button>
+    <div class="segmented-control" id="waterSegments">
+      <button class="segment-btn" data-ml="320" onclick="setWater(320, this)">☕ 320ml</button>
+      <button class="segment-btn active" data-ml="1000" onclick="setWater(1000, this)">🫖 1000ml</button>
+      <button class="segment-btn" data-ml="1800" onclick="setWater(1800, this)">🏺 1800ml</button>
     </div>
     <div class="custom-input-group">
       <label>مقدار مخصص (ml) ✍️</label>
@@ -962,7 +962,7 @@
     </div>
 
     <div class="edit-field">
-      <div class="edit-label">💧 اللترات (ml)</div>
+      <div class="edit-label">💧 الكمية (ml)</div>
       <div class="edit-row">
         <button class="edit-step" onclick="editStep('editMlInput', -100)" aria-label="إنقاص">−</button>
         <input type="text" inputmode="numeric" class="edit-input" id="editMlInput" value="1000" oninput="cleanEditInput('editMlInput')">
@@ -1123,10 +1123,8 @@
     currentSugarGrams = Math.round((currentMl / BASE_ML) * BASE_SUGAR_SWEET * currentSugarFactor);
     defaultTeaGrams = currentTeaGrams;
     defaultSugarGrams = currentSugarGrams;
-    const segBtns = document.querySelectorAll('.card:nth-child(2) .segment-btn');
-    segBtns.forEach(b => b.classList.remove('active'));
-    const activeBtn = [...segBtns].find(b => b.textContent.includes(String(lastWaterPreset)));
-    if (activeBtn) activeBtn.classList.add('active');
+    const segBtns = document.querySelectorAll('#waterSegments .segment-btn');
+    segBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.ml) === lastWaterPreset));
     renderMetricsUI();
   }
 
@@ -1152,7 +1150,7 @@
     }
 
     currentMl = parseInt(cleaned);
-    document.querySelectorAll('.card:nth-child(2) .segment-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('#waterSegments .segment-btn').forEach(b => b.classList.remove('active'));
 
     // حساب مباشر من العوامل النشطة — بدون نسبة تراكمية
     currentTeaGrams = Math.round((currentMl / BASE_ML) * BASE_TEA * currentStrengthFactor * 10) / 10;
@@ -1425,6 +1423,7 @@
   // مؤشر الوزنية المحددة حالياً (تظهر أزرارها) ومؤشر الوزنية الجاري تعديلها
   let selectedPresetIndex = null;
   let editPresetIndex = null;
+  let pendingDeleteIndex = null;
 
   function deletePreset(idx, e) {
     e.stopPropagation();
@@ -1452,12 +1451,16 @@
     document.getElementById('deleteModal').classList.remove('active');
   }
 
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
   function renderPresets() {
     const container = document.getElementById('presetsContainer');
     const presets = getPresets();
     container.innerHTML = presets.map((p, idx) => `
       <div class="preset-chip ${selectedPresetIndex === idx ? 'selected' : ''}" onclick="selectPreset(${idx})">
-        <span>📍 ${p.name}</span>
+        <span>📍 ${escapeHtml(p.name)}</span>
         <div class="preset-actions">
           <button class="preset-act-btn" onclick="openEditPreset(${idx}, event)">✏️ تعديل</button>
           <button class="preset-act-btn" onclick="deletePreset(${idx}, event)">🗑️ حذف</button>
@@ -1549,12 +1552,13 @@
   }
 
   function shareRecipe() {
-    const text = `🫖 وزنية الشاي الموزونة (${currentMl}ml):\n- الشاي: ${currentTeaGrams}g\n- السكر: ${currentSugarGrams}g\n- وقت التخدرة: ${Math.floor(totalTimeSeconds/60)} دقيقة\n\nتم الحساب بواسطة وزنية الكيّيف: ${window.location.href}`;
+    const text = `🫖 وزنية الشاي الموزونة (${currentMl}ml):\n- الشاي: ${currentTeaGrams}g\n- السكر: ${currentSugarGrams}g\n- وقت التخدرة: ${Math.floor(totalTimeSeconds/60)} دقيقة\n\nتم الحساب بواسطة وزنية الكيف: ${window.location.href}`;
     if (navigator.share) {
-      navigator.share({ title: 'وزنية الكيّيف', text: text });
-    } else {
-      navigator.clipboard.writeText(text);
-      alert('تم نسخ رابط الوزنية للحافظة!');
+      navigator.share({ title: 'وزنية الكيف', text: text }).catch(() => {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text)
+        .then(() => alert('تم نسخ الوزنية للحافظة!'))
+        .catch(() => alert('تعذّر النسخ تلقائياً'));
     }
   }
 
