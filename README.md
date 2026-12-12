@@ -33,7 +33,7 @@ https://hxxh9441-beep.github.io/waznyat-alkayef/
 ├── fonts/          ← ملفات الخط Amiri + رخصته (OFL)
 ├── sw.js           ← Service Worker (العمل بدون إنترنت)
 ├── manifest.json   ← إعدادات PWA
-└── icon.png        ← أيقونة التطبيق
+└── icon-*.png      ← أيقونات التطبيق (180 / 192 / 512)
 ```
 
 ## 📌 Topics

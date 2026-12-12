@@ -3,7 +3,7 @@
    التخزين المؤقت لتشغيل PWA بدون إنترنت
    ============================================ */
 
-const CACHE = 'shahicalc-v35';
+const CACHE = 'shahicalc-v36';
 const ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,9 @@ const ASSETS = [
   './fonts.css',
   './fonts/Amiri-Regular.woff2',
   './fonts/Amiri-Bold.woff2',
-  './icon.png'
+  './icon-192.png',
+  './icon-512.png',
+  './icon-180.png'
 ];
 
 // عند التثبيت: خزّن كل الملفات
